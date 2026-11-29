@@ -1,0 +1,10 @@
+[package]
+name = "elegantbread"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+askama = "0.16.1"
+markdown-frontmatter = "0.5.1"
+pulldown-cmark = "0.13.6"
+serde = "1.0.229"
