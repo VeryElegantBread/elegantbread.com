@@ -1,22 +1,17 @@
 @import 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap';
 
-/* synthwave '84 */
+/* dracula */
 :root {
-    --back: #262335;
-    --front: #ffffff;
-    --gray: #888888;
-    --blue: #03edf9;
-    --cyan: #03edf9;
-    --green: #72f1b8;
-    --purple: #ff7edb;
-    --red: #fe4450;
-    --yellow: #f97e72;
-    --brightBlue: #03edf9;
-    --brightCyan: #03edf9;
-    --brightGreen: #72f1b8;
-    --brightPurple: #ff7edb;
-    --brightRed: #fe4450;
-    --brightYellow: #fede5d;
+    --back: #282A36;
+    --front: #F8F8F2;
+    --gray: #44475A;
+    --red: #FF5555;
+    --orange: #FFB86C;
+    --yellow: #F1FA8C;
+    --green: #50FA7B;
+    --cyan: #8BE9FD;
+    --purple: #BD93F9;
+    --pink: #FF79C6;
 }
 
 html {
@@ -81,7 +76,7 @@ a:hover {
 }
 
 h1 {
-    color: var(--red);
+    color: var(--pink);
     font-size: 22px;
     padding-bottom: 4px;
     border-bottom: 1px dashed var(--gray);
@@ -93,6 +88,6 @@ h2 {
 }
 
 h3 {
-    color: var(--blue);
+    color: var(--orange);
     font-size: 18px;
 }
