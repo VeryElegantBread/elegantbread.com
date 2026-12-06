@@ -7,6 +7,6 @@
         {% if let Some(image) = post.image %}
             <img src="/static/{{ image }}">
         {% endif %}
-        {{ post.description }}
+        <p>{{ post.description }}</p>
     {% endfor %}
 {% endblock %}
