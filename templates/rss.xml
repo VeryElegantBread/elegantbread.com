@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+
+<channel>
+    <title>ElegantBread</title>
+    <link>https://elegantbread.com</link>
+    <description>The best thing since sliced bread.</description>
+    {% for post in posts %}
+        <item>
+            <title>{{ post.title }}</title>
+            <link>https://elegantbread.com/posts/{{ post.file_stem }}</link>
+            <pubDate>{{ post.date }}</pubDate>
+            <description>{{ post.content }}</description>
+        </item>
+    {% endfor %}
+</channel>
+
+</rss>

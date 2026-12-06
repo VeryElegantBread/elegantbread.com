@@ -63,11 +63,19 @@ nav {
     font-weight: bold;
 }
 
-a {
-    color: var(--cyan);
+.centered {
+    display: flex;
+    justify-content: center;
+    gap: 1em;
+}
+
+img {
+    width: 100%;
+    border: 10px solid var(--cyan);
 }
 
 a {
+    color: var(--cyan);
     text-decoration: none;
 }
 
@@ -82,6 +90,10 @@ h1 {
     border-bottom: 1px dashed var(--gray);
 }
 
+h1 a {
+    color: var(--pink);
+}
+
 h2 {
     color: var(--purple);
     font-size: 20px;
@@ -90,4 +102,8 @@ h2 {
 h3 {
     color: var(--orange);
     font-size: 18px;
+}
+
+.gray {
+    color: var(--gray);
 }

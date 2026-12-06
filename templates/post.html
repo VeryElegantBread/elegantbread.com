@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+    <p class="gray">{{ date }}</p>
+    {% if let Some(image) = image %}
+        <img src="/static/{{ image }}">
+    {% endif %}
+    {{ content|safe }}
+    <br>
+    <div class="centered">
+        {% if let Some(next) = next %}
+            <a href="/posts/{{ next.file_stem }}">< [{{ next.title }}]</a>
+        {% endif %}
+        {% if next.is_some() && previous.is_some() %}
+            ::
+        {% endif %}
+        {% if let Some(previous) = previous %}
+            <a href="/posts/{{ previous.file_stem }}">[{{ previous.title }}] ></a>
+        {% endif %}
+    </div>
+{% endblock %}

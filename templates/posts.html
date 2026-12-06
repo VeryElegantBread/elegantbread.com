@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+    {% for post in posts %}
+        <h1><a href="/posts/{{ post.file_stem }}">{{ post.title }}</a></h1>
+        <p class="gray">{{ post.date }}</p>
+        {% if let Some(image) = post.image %}
+            <img src="/static/{{ image }}">
+        {% endif %}
+        {{ post.description }}
+    {% endfor %}
+{% endblock %}
