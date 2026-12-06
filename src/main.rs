@@ -13,7 +13,7 @@ fn main() -> io::Result<()> {
     }?;
     copy_dir("static", "output/static")?;
 
-    let home = base_page(fs::read_to_string("content/index.md")?);
+    let home = home_page(fs::read_to_string("content/index.md")?);
     fs::write("output/index.html", home)?;
 
     for entry in fs::read_dir("content")? {
@@ -63,6 +63,26 @@ fn base_page(text: String) -> String {
     html::push_html(&mut content, parser);
 
     let page = BasePage {
+        title: front.title,
+        content,
+    };
+    page.render().unwrap()
+}
+
+#[derive(Template)]
+#[template(path = "home.html")]
+struct HomePage {
+    title: String,
+    content: String,
+}
+
+fn home_page(text: String) -> String {
+    let (front, body) = markdown_frontmatter::parse::<BaseFront>(&text).unwrap();
+    let parser = Parser::new_ext(body, Options::all());
+    let mut content = String::new();
+    html::push_html(&mut content, parser);
+
+    let page = HomePage {
         title: front.title,
         content,
     };
