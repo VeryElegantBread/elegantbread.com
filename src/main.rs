@@ -1,9 +1,15 @@
 use askama::Template;
-use pulldown_cmark::{Options, Parser, html};
+use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd, html};
 use serde::Deserialize;
 use std::fs;
 use std::io::{self, ErrorKind};
 use std::path::Path;
+use std::sync::LazyLock;
+use syntect::{
+    highlighting::{Theme, ThemeSet},
+    html::highlighted_html_for_string,
+    parsing::SyntaxSet,
+};
 
 fn main() -> io::Result<()> {
     match fs::remove_dir_all("output") {
@@ -58,9 +64,7 @@ struct BaseFront {
 
 fn base_page(text: String) -> String {
     let (front, body) = markdown_frontmatter::parse::<BaseFront>(&text).unwrap();
-    let parser = Parser::new_ext(body, Options::all());
-    let mut content = String::new();
-    html::push_html(&mut content, parser);
+    let content = markdown_to_html(body);
 
     let page = BasePage {
         title: front.title,
@@ -78,9 +82,7 @@ struct HomePage {
 
 fn home_page(text: String) -> String {
     let (front, body) = markdown_frontmatter::parse::<BaseFront>(&text).unwrap();
-    let parser = Parser::new_ext(body, Options::all());
-    let mut content = String::new();
-    html::push_html(&mut content, parser);
+    let content = markdown_to_html(body);
 
     let page = HomePage {
         title: front.title,
@@ -118,9 +120,7 @@ struct Post {
 }
 
 fn post_page(post: &Post) -> String {
-    let parser = Parser::new_ext(&post.content, Options::all());
-    let mut content = String::new();
-    html::push_html(&mut content, parser);
+    let content = markdown_to_html(&post.content);
 
     let page = PostPage {
         title: post.title.clone(),
@@ -252,4 +252,44 @@ fn copy_dir(src: impl AsRef<Path>, dst: impl AsRef<Path>) -> io::Result<()> {
         }
     }
     Ok(())
+}
+
+// https://bandarra.me/posts/Rust-Markdown-Syntax-Highlighting-A-Practical-Guide
+pub fn markdown_to_html(markdown: &str) -> String {
+    static SYNTAX_SET: LazyLock<SyntaxSet> = LazyLock::new(SyntaxSet::load_defaults_newlines);
+    static THEME: LazyLock<Theme> =
+        LazyLock::new(|| ThemeSet::get_theme("Dracula.tmTheme").unwrap());
+
+    let mut sr = SYNTAX_SET.find_syntax_plain_text();
+    let mut code = String::new();
+    let mut code_block = false;
+    let parser = Parser::new(markdown).filter_map(|event| match event {
+        Event::Start(Tag::CodeBlock(CodeBlockKind::Fenced(lang))) => {
+            let lang = lang.trim();
+            sr = SYNTAX_SET
+                .find_syntax_by_token(lang)
+                .unwrap_or_else(|| SYNTAX_SET.find_syntax_plain_text());
+            code_block = true;
+            None
+        }
+        Event::End(TagEnd::CodeBlock) => {
+            let html =
+                highlighted_html_for_string(&code, &SYNTAX_SET, sr, &THEME).unwrap_or(code.clone());
+            code.clear();
+            code_block = false;
+            Some(Event::Html(html.into()))
+        }
+
+        Event::Text(t) => {
+            if code_block {
+                code.push_str(&t);
+                return None;
+            }
+            Some(Event::Text(t))
+        }
+        _ => Some(event),
+    });
+    let mut html_output = String::new();
+    pulldown_cmark::html::push_html(&mut html_output, parser);
+    html_output
 }
