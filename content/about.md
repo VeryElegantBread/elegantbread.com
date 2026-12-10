@@ -4,7 +4,7 @@ title: "about"
 
 # About
 
-Hi, I'm ElegantBread, the best things since sliced bread.
+Hi, I'm ElegantBread, the best thing since sliced bread.
 
 I like making things. Not frontend though; I don't like making those things.
 
